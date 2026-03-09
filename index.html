@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта! 💐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd1dc 0%, #ffe4b5 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Основная открытка */
+        .card {
+            max-width: 600px;
+            width: 90%;
+            background: rgba(255, 245, 240, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px 16px 48px 16px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.15), 0 0 0 2px #fff9 inset;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            z-index: 10;
+            transition: transform 0.3s ease;
+            border: 2px solid #ffffff88;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #b34180, #d46b9a, #f09bc0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(255, 192, 203, 0.7);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            color: #7a2e4f;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            background: #fff3f1aa;
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+
+        p {
+            font-size: 1.4rem;
+            color: #5d3a3a;
+            margin: 1.8rem 0 2.5rem;
+            line-height: 1.5;
+            background: #fff9f5cc;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 10px #ffb6c180;
+        }
+
+        button {
+            background: #ff8da1;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 1.2rem 2.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #b3455f, 0 8px 25px #ffb3c6;
+            transition: all 0.1s ease-out;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border: 2px solid #ffeef2;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        button:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #b3455f, 0 10px 20px #ffb3c6;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #b3455f, 0 8px 15px #ffb3c6;
+            cursor: default;
+            filter: grayscale(20%);
+        }
+
+        /* Контейнер для падающих цветов (поверх всего) */
+        #flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        /* Стили для каждого цветочка */
+        .flower {
+            position: absolute;
+            user-select: none;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 6px #00000033);
+            opacity: 0.9;
+            will-change: transform;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+            line-height: 1;
+        }
+
+        /* Ключевые кадры: падение + вращение + исчезновение */
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            70% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(480deg);
+                opacity: 0;
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 550px) {
+            h1 { font-size: 3rem; }
+            .greeting { font-size: 1.4rem; }
+            p { font-size: 1.2rem; }
+            button { font-size: 1.8rem; padding: 1rem 2rem; }
+        }
+
+        @media (max-width: 380px) {
+            h1 { font-size: 2.5rem; }
+            .greeting { font-size: 1.2rem; }
+            p { font-size: 1rem; }
+            button { font-size: 1.5rem; padding: 0.8rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Карточка-поздравление -->
+    <div class="card">
+        <h1>🌷 8 Марта 🌷</h1>
+        <div class="greeting">Дорогие женщины!</div>
+        <p>Пусть каждый день дарит море цветов, улыбок и весеннего настроения. С праздником!</p>
+        <button id="flowerBtn" aria-label="Запустить цветопад">
+            <span>🌸</span> Запустить цветопад <span>🌼</span>
+        </button>
+    </div>
+
+    <!-- Невидимый контейнер, куда будут падать эмодзи-цветы -->
+    <div id="flower-container"></div>
+
+    <script>
+        (function() {
+            // Массив цветочных эмодзи (можно добавить любые)
+            const flowers = ['🌸', '🌹', '🌺', '🌻', '🌼', '🌷', '💐', '🌸', '🌼', '🌸', '🌷', '🌺', '🌻', '🌼'];
+
+            // Элементы
+            const container = document.getElementById('flower-container');
+            const btn = document.getElementById('flowerBtn');
+
+            // ID интервала (чтобы не запустить повторно)
+            let intervalId = null;
+
+            // Функция для случайного числа в диапазоне [min, max]
+            const random = (min, max) => Math.random() * (max - min) + min;
+
+            // Функция создания одного падающего цветка
+            function createFlower() {
+                // Случайный эмодзи
+                const emoji = flowers[Math.floor(Math.random() * flowers.length)];
+
+                // Создаём элемент
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.textContent = emoji;
+
+                // Случайные параметры
+                const left = random(0, 100);               // позиция слева (в %)
+                const fontSize = random(24, 52);            // размер шрифта (px)
+                const duration = random(3.5, 7);            // длительность падения (с)
+                const delay = random(0, 1.8);                // задержка старта (с)
+
+                // Применяем стили
+                flower.style.left = left + '%';
+                flower.style.fontSize = fontSize + 'px';
+                flower.style.animationName = 'fall';
+                flower.style.animationDuration = duration + 's';
+                flower.style.animationDelay = delay + 's';
+                // Дополнительно: небольшой начальный поворот для разнообразия
+                flower.style.transform = `rotate(${random(-15, 15)}deg)`;
+
+                // Добавляем в контейнер
+                container.appendChild(flower);
+
+                // Удаляем элемент после окончания анимации
+                flower.addEventListener('animationend', function() {
+                    if (flower.parentNode) {
+                        flower.remove();
+                    }
+                }, { once: true });
+            }
+
+            // Функция запуска цветопада
+            function startFlowerFall() {
+                // Если уже запущено, ничего не делаем
+                if (intervalId !== null) return;
+
+                // Запускаем интервал (каждые 300-400 мс создаём новый цветок)
+                intervalId = setInterval(createFlower, 350); // частота ~ 3 цветка в секунду
+
+                // Деактивируем кнопку и меняем текст
+                btn.disabled = true;
+                btn.innerHTML = `<span>🌸</span> Цветы падают! <span>🌼</span>`;
+            }
+
+            // Навешиваем обработчик на кнопку
+            btn.addEventListener('click', startFlowerFall);
+
+            // Небольшой дополнительный эффект: если пользователь хочет ещё больше цветов,
+            // можно нажать кнопку ещё раз, но она отключена. Так что просто ничего не делаем.
+            // Но можно добавить бонус: при повторном клике (когда кнопка активна? она неактивна) - не сработает.
+            // Всё по заданию: один клик — цветы начали падать.
+        })();
+    </script>
+</body>
+</html>
